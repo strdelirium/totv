@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TOTV — Киберспортивная платформа</title>
+    <title>TOTV — Регистрация и Discord</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
@@ -48,62 +48,39 @@
         .site-logo { width: 34px; height: 34px; border-radius: 7px; object-fit: cover; border: 1px solid var(--border); }
         .logo-text { font-family: 'Rajdhani', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 2px; }
         .logo-text span { color: var(--accent-bright); }
-        nav { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
-        .btn-ui { background: transparent; border: 1px solid transparent; color: var(--text-muted); font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 8px; cursor: pointer; text-decoration: none; }
-        .btn-ui:hover { color: var(--text-main); background: var(--bg-surface); border-color: var(--border); }
-        .btn-ui.active { color: var(--accent-bright); background: var(--accent-soft); border-color: var(--border-hover); }
-        .ds-link { border-color: var(--border); color: var(--text-main); background: var(--bg-surface); }
-        main { max-width: 1060px; margin: 35px auto; padding: 0 20px; position: relative; z-index: 1; }
-        .page { display: none; animation: fadeIn 0.3s ease; }
-        .page.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        .hero { background: var(--bg-surface); backdrop-filter: blur(10px); border: 1px solid var(--border); border-left: 3px solid var(--accent-bright); border-radius: 12px; padding: 26px 30px; margin-bottom: 32px; }
-        .hero h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
-        .hero p { color: var(--text-muted); line-height: 1.6; font-size: 14px; }
-        .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
-        .section-title { font-family: 'Rajdhani', sans-serif; font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; display: flex; align-items: center; gap: 10px; }
-        .section-title::before { content: ''; width: 14px; height: 2px; background: var(--accent-bright); }
-        .game-tabs { display: flex; gap: 6px; background: var(--bg-surface); padding: 4px; border-radius: 8px; border: 1px solid var(--border); }
-        .game-tab { background: transparent; border: none; color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
-        .game-tab.active { background: var(--accent); color: #fff; }
-        .top3-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 36px; }
-        .card { background: var(--bg-surface); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 12px; padding: 20px; transition: transform 0.2s ease, border-color 0.2s ease; }
-        .card.clickable { cursor: pointer; }
-        .card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
-        .rank-badge { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-        .points-pill { background: var(--accent-soft); color: var(--accent-bright); border: 1px solid var(--border); padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-        .team-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-        .team-logo-mini { width: 32px; height: 32px; border-radius: 6px; background: var(--bg-elevated); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: var(--accent-bright); overflow: hidden; }
-        .team-name { font-size: 18px; font-weight: 700; }
-        .roster { display: flex; flex-wrap: wrap; gap: 6px; }
-        .player-tag { background: var(--bg-elevated); border: 1px solid var(--border); padding: 4px 8px; border-radius: 6px; font-size: 12px; color: var(--text-muted); }
-        .matches-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 36px; }
-        .match-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; justify-content: space-between; align-items: center; }
-        .match-teams { font-weight: 700; font-size: 14px; }
-        .match-meta { text-align: right; font-size: 12px; color: var(--text-muted); }
-        .live-badge { display: inline-block; background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; margin-bottom: 4px; }
-        .table-wrapper { background: var(--bg-surface); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; }
-        th { color: var(--text-muted); font-size: 12px; font-weight: 600; text-transform: uppercase; padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); }
-        td { padding: 15px 18px; border-top: 1px solid var(--border); font-size: 14px; }
-        tr.team-row { cursor: pointer; }
-        tr.team-row:hover td { background: var(--bg-elevated); }
-        .pts-cell { font-weight: 700; color: var(--accent-bright); }
-        .bracket { display: flex; gap: 36px; overflow-x: auto; padding: 10px 0 20px; align-items: center; }
-        .round { display: flex; flex-direction: column; gap: 24px; min-width: 240px; }
-        .round-title { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; letter-spacing: 1px; }
-        .b-match { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-        .b-team { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--border); }
-        .b-team:last-child { border-bottom: none; }
-        .b-team.win { color: var(--accent-bright); background: var(--accent-soft); }
+        .header-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn-ui { background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-main); font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer; text-decoration: none; }
+        .btn-ui:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
+        main { max-width: 1120px; margin: 35px auto; padding: 0 20px; position: relative; z-index: 1; }
+        .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: start; }
+        @media (max-width: 850px) { .layout { grid-template-columns: 1fr; } }
+        .card { background: var(--bg-surface); backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 14px; padding: 26px; }
+        h2 { font-family: 'Rajdhani', sans-serif; font-size: 23px; text-transform: uppercase; margin-bottom: 8px; color: var(--accent-bright); letter-spacing: 1px; }
+        p.sub { color: var(--text-muted); font-size: 13px; margin-bottom: 20px; line-height: 1.5; }
+        .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 550px) { .form-row-2 { grid-template-columns: 1fr; } }
+        .form-input { width: 100%; padding: 11px 14px; margin-bottom: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-main); font-family: inherit; font-size: 13px; }
+        .form-input:focus { outline: none; border-color: var(--accent-bright); }
+        label.field-label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.6px; }
+        .player-block { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+        .player-title { font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 700; color: var(--accent-bright); margin-bottom: 8px; }
+        .player-grid { display: grid; grid-template-columns: 1fr 1.2fr 1.2fr; gap: 8px; }
+        @media (max-width: 650px) { .player-grid { grid-template-columns: 1fr; } }
+        .player-grid .form-input { margin-bottom: 0; background: var(--bg-main); }
+        .agree-box { display: flex; align-items: flex-start; gap: 10px; margin: 16px 0; font-size: 13px; color: var(--text-muted); line-height: 1.4; }
+        .agree-box input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; margin-top: 2px; flex-shrink: 0; }
+        .rules-link { color: var(--accent-bright); text-decoration: underline; cursor: pointer; font-weight: 600; }
+        .btn-submit { width: 100%; background: var(--accent); color: #fff; border: none; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
+        .btn-submit:hover { background: var(--accent-bright); }
+        #status { margin-top: 14px; font-weight: 600; font-size: 13px; text-align: center; }
         .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(5, 3, 10, 0.8); backdrop-filter: blur(8px); z-index: 200; justify-content: center; align-items: center; padding: 20px; }
         .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
-        .modal-card { background: var(--bg-surface); border: 1px solid var(--border-hover); border-radius: 14px; max-width: 540px; width: 100%; padding: 26px; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-card { background: var(--bg-surface); border: 1px solid var(--border-hover); border-radius: 14px; max-width: 640px; width: 100%; padding: 28px; max-height: 85vh; overflow-y: auto; }
         .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
         .close-modal { background: none; border: none; color: var(--text-main); font-size: 24px; cursor: pointer; }
-        .p-list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; font-size: 13px; }
-        .p-links a { color: var(--accent-bright); text-decoration: none; font-weight: 600; margin-left: 10px; font-size: 12px; }
-        footer { text-align: center; padding: 24px; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--border); margin-top: 60px; position: relative; z-index: 1; }
+        .rules-list { padding-left: 20px; color: var(--text-main); font-size: 14px; line-height: 1.7; }
+        .rules-list li { margin-bottom: 10px; }
     </style>
 </head>
 <body>
@@ -118,167 +95,86 @@
             </div>
             <div class="logo-wrap">
                 <img src="logo.png" alt="TOTV" class="site-logo" onerror="this.style.display='none'">
-                <div class="logo-text">TOTV<span>//</span>ESPORTS</div>
+                <div class="logo-text">TOTV<span>//</span>DISCORD</div>
             </div>
         </div>
-        <nav>
-            <button class="btn-ui tab-btn active" data-t="navHome" onclick="openPage('home', this)">Главная</button>
-            <button class="btn-ui tab-btn" data-t="navRating" onclick="openPage('rating', this)">Рейтинг</button>
-            <button class="btn-ui tab-btn" data-t="navBracket" onclick="openPage('bracket', this)">Сетка</button>
-            <button class="btn-ui tab-btn" data-t="navHall" onclick="openPage('hall', this)">Зал славы</button>
-            <a href="discord.html" class="btn-ui ds-link" data-t="navDs">Регистрация & DS →</a>
-        </nav>
+        <div class="header-btns">
+            <button type="button" class="btn-ui" data-t="rulesBtn" onclick="toggleRules(true)">📜 Правила турнира</button>
+            <a href="index.html" class="btn-ui" data-t="backBtn">← На главную</a>
+        </div>
     </header>
     <main>
-        <section id="home" class="page active">
-            <div class="hero">
-                <h1 data-t="heroTitle">Добро пожаловать на TOTV</h1>
-                <p data-t="heroDesc">Платформа новостей, статистики и рейтинга киберспортивных турниров серверов The Order & ИгРоМаНиЯ.</p>
-            </div>
-            <div class="section-head">
-                <div class="section-title" data-t="topTitle">Топ 3 Месяца</div>
-                <div class="game-tabs">
-                    <button class="game-tab active" onclick="switchGame('cs')">Counter-Strike</button>
-                    <button class="game-tab" onclick="switchGame('dota')">Dota 2</button>
-                </div>
-            </div>
-            <div class="top3-grid" id="top3Container"></div>
-            <div class="section-head"><div class="section-title" data-t="matchesTitle">Ближайшие матчи</div></div>
-            <div class="matches-grid">
-                <div class="match-card">
-                    <div><div class="live-badge">UPCOMING • BO3</div><div class="match-teams">Somali Pirates vs Blue Squirrel</div></div>
-                    <div class="match-meta"><strong>18:00 MSK</strong><br>The Limb 2 • 1/2 Final</div>
-                </div>
-                <div class="match-card">
-                    <div><div class="live-badge" style="color:var(--accent-bright); border-color:var(--border); background:var(--accent-soft);">BO1</div><div class="match-teams">Crazy Bees vs TBD</div></div>
-                    <div class="match-meta"><strong>20:30 MSK</strong><br>The Limb 2 • 1/2 Final</div>
-                </div>
-            </div>
-        </section>
-        <section id="rating" class="page">
-            <div class="section-head">
-                <div class="section-title" id="ratingHeading">Counter-Strike Rating</div>
-                <div class="game-tabs">
-                    <button class="game-tab active" onclick="switchGame('cs')">Counter-Strike</button>
-                    <button class="game-tab" onclick="switchGame('dota')">Dota 2</button>
-                </div>
-            </div>
-            <div class="table-wrapper">
-                <table>
-                    <thead><tr><th>#</th><th data-t="thTeam">Команда</th><th data-t="thRoster">Состав</th><th data-t="thPts">Очки</th></tr></thead>
-                    <tbody id="ratingTableBody"></tbody>
-                </table>
-            </div>
-        </section>
-        <section id="bracket" class="page">
-            <div class="section-head"><div class="section-title">The Limb 2 — Play-Off</div></div>
-            <div class="bracket">
-                <div class="round">
-                    <div class="round-title">Полуфиналы (BO3)</div>
-                    <div class="b-match"><div class="b-team win"><span>Somali Pirates</span><span>2</span></div><div class="b-team"><span>Crazy Bees</span><span>0</span></div></div>
-                    <div class="b-match"><div class="b-team win"><span>Blue Squirrel</span><span>2</span></div><div class="b-team"><span>Order Squad</span><span>1</span></div></div>
-                </div>
-                <div class="round">
-                    <div class="round-title">Гранд-Финал (BO3)</div>
-                    <div class="b-match"><div class="b-team"><span>Somali Pirates</span><span>-</span></div><div class="b-team"><span>Blue Squirrel</span><span>-</span></div></div>
-                </div>
-            </div>
-        </section>
-        <section id="hall" class="page">
-            <div class="section-head"><div class="section-title" data-t="navHall">Зал славы</div></div>
+        <div class="layout">
             <div class="card">
-                <div class="team-name" data-t="bsTitle">История Blue Squirrel</div>
-                <p style="color:var(--text-muted); font-size:14px; margin-top:8px;" data-t="bsDesc">Архив достижений и история легендарного состава.</p>
+                <h2 data-t="regTitle">Регистрация на турнир</h2>
+                <p class="sub" data-t="regSub">Выберите дисциплину — поля автоматически подстроятся под нужные ссылки (FACEIT для CS или Dotabuff для Dota 2).</p>
+                <form id="dsForm">
+                    <label class="field-label" data-t="lblGame">Дисциплина турнира</label>
+                    <select id="game" class="form-input" onchange="updateFormFields()" style="font-weight:700;">
+                        <option value="Counter-Strike">Counter-Strike</option>
+                        <option value="Dota 2">Dota 2</option>
+                    </select>
+                    <div class="form-row-2">
+                        <div>
+                            <label class="field-label" data-t="lblTeam">Название команды</label>
+                            <input type="text" id="team" class="form-input" placeholder="Somali Pirates" required>
+                        </div>
+                        <div>
+                            <label class="field-label" data-t="lblTag">Тег (2–5 букв)</label>
+                            <input type="text" id="tag" class="form-input" placeholder="SP" maxlength="6" required>
+                        </div>
+                    </div>
+                    <div class="form-row-2">
+                        <div>
+                            <label class="field-label" data-t="lblCap">Discord капитана</label>
+                            <input type="text" id="captain" class="form-input" placeholder="@airship" required>
+                        </div>
+                        <div>
+                            <label class="field-label" data-t="lblSub">Запасной игрок (необязательно)</label>
+                            <input type="text" id="subPlayer" class="form-input" placeholder="Ник + Steam">
+                        </div>
+                    </div>
+                    <label class="field-label" style="margin-top:6px; margin-bottom:10px;" data-t="lblRoster">Основной состав (5 игроков)</label>
+                    <div id="playersContainer"></div>
+                    <div class="agree-box">
+                        <input type="checkbox" id="rulesAgree" required>
+                        <label for="rulesAgree">
+                            <span data-t="agree1">Я согласен с</span> <span class="rules-link" onclick="toggleRules(true)" data-t="agreeLink">правилами турнира TOTV</span><span data-t="agree2">, включая случайное распределение матчей по времени в течение дня.</span>
+                        </label>
+                    </div>
+                    <button type="submit" id="btn" class="btn-submit" data-t="btnSend">Отправить заявку в Discord</button>
+                </form>
+                <div id="status"></div>
             </div>
-        </section>
+            <div class="card">
+                <h2>The Order & ИгРоМаНиЯ</h2>
+                <p class="sub" data-t="dsSub">Заходи в Discord, чтобы следить за турнирной сеткой, расписанием матчей и общаться с участниками.</p>
+                <iframe id="discordWidget" width="100%" height="460" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" style="border-radius:10px;"></iframe>
+            </div>
+        </div>
     </main>
-    <div id="teamModal" class="modal-overlay" onclick="if(event.target === this) closeTeamModal()">
+    <div id="rulesModal" class="modal-overlay" onclick="if(event.target === this) toggleRules(false)">
         <div class="modal-card">
             <div class="modal-header">
-                <div style="display:flex; align-items:center; gap:12px;">
-                    <div class="team-logo-mini" id="mLogo" style="width:42px; height:42px; font-size:16px;"></div>
-                    <div><h3 id="mName" style="font-size:20px;"></h3><span id="mPts" style="font-size:12px; color:var(--accent-bright); font-weight:700;"></span></div>
-                </div>
-                <button class="close-modal" onclick="closeTeamModal()">&times;</button>
+                <h2 style="margin:0;" data-t="modalTitle">📜 Правила турнира TOTV</h2>
+                <button type="button" class="close-modal" onclick="toggleRules(false)">&times;</button>
             </div>
-            <div id="mPlayers"></div>
+            <ol class="rules-list" id="rulesContent">
+                <li><strong>Расписание матчей:</strong> Все команды распределяются по времени проведения игр случайным образом (рандомно) в течение игрового дня.</li>
+                <li><strong>Состав команды:</strong> В заявке указываются 5 основных игроков и (при необходимости) 1 запасной. Передачи аккаунтов запрещены.</li>
+                <li><strong>Честная игра:</strong> Использование любого стороннего ПО ведёт к дисквалификации команды и бану на серверах.</li>
+            </ol>
+            <button type="button" class="btn-submit" style="margin-top:20px;" onclick="toggleRules(false)" data-t="modalClose">Понятно, закрыть</button>
         </div>
     </div>
-    <footer data-t="footerTxt">© 2026 TOTV. Все права защищены. | The Order & ИгРоМаНиЯ</footer>
     <script>
-        const defaultTeams = {
-            cs: [
-                { id: "sp", name: "Somali Pirates", tag: "SP", pts: 655, players: [
-                    { nick: "Airship", role: "Captain", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
-                    { nick: "Kapibarbl4", role: "Rifler", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
-                    { nick: "salxart", role: "AWPer", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
-                    { nick: "Drusya", role: "Support", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
-                    { nick: "He", role: "Entry", steam: "https://steamcommunity.com", stat: "https://faceit.com" }
-                ]},
-                { id: "bs", name: "Blue Squirrel", tag: "BS", pts: 596, players: [
-                    { nick: "SEVka", role: "Captain", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
-                    { nick: "STEPASA", role: "Rifler", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
-                    { nick: "Agressor", role: "Entry", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
-                    { nick: "bykotik", role: "AWPer", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
-                    { nick: "Five", role: "Support", steam: "https://steamcommunity.com", stat: "https://faceit.com" }
-                ]},
-                { id: "cb", name: "Crazy Bees", tag: "CB", pts: 205, players: [
-                    { nick: "*p*4*e*l*k*a*", role: "Captain", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
-                    { nick: "kill_airship", role: "Rifler", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
-                    { nick: "MaryKrouls", role: "Support", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
-                    { nick: "F**k you", role: "Entry", steam: "https://steamcommunity.com", stat: "https://faceit.com" }
-                ]}
-            ],
-            dota: [
-                { id: "d1", name: "Order Ancients", tag: "OA", pts: 420, players: [
-                    { nick: "Airship", role: "Carry", steam: "https://steamcommunity.com", stat: "https://dotabuff.com" },
-                    { nick: "SEVka", role: "Mid", steam: "https://steamcommunity.com", stat: "https://dotabuff.com" },
-                    { nick: "Drusya", role: "Offlane", steam: "https://steamcommunity.com", stat: "https://dotabuff.com" }
-                ]}
-            ]
-        };
-        let currentGame = "cs";
-        function renderAll() {
-            const list = [...defaultTeams[currentGame]].sort((a, b) => b.pts - a.pts);
-            const medals = ["🥇 #1", "🥈 #2", "🥉 #3"];
-            document.getElementById("top3Container").innerHTML = list.slice(0, 3).map((t, idx) => `
-                <div class="card clickable" onclick="openTeamModal('${currentGame}', '${t.id}')">
-                    <div class="rank-badge"><span>${medals[idx] || '#' + (idx + 1)}</span><span class="points-pill">${t.pts} PTS</span></div>
-                    <div class="team-header"><div class="team-logo-mini">${t.tag}</div><div class="team-name">${t.name}</div></div>
-                    <div class="roster">${t.players.map(p => `<span class="player-tag">${p.nick}</span>`).join("")}</div>
-                </div>
-            `).join("");
-            document.getElementById("ratingHeading").textContent = currentGame === "cs" ? "Counter-Strike Rating" : "Dota 2 Rating";
-            document.getElementById("ratingTableBody").innerHTML = list.map((t, idx) => `
-                <tr class="team-row" onclick="openTeamModal('${currentGame}', '${t.id}')">
-                    <td><strong>#${idx + 1}</strong></td>
-                    <td><div style="display:flex; align-items:center; gap:10px;"><div class="team-logo-mini">${t.tag}</div><strong>${t.name}</strong></div></td>
-                    <td>${t.players.map(p => p.nick).join(", ")}</td>
-                    <td class="pts-cell">${t.pts}</td>
-                </tr>
-            `).join("");
-        }
-        function switchGame(game) {
-            currentGame = game;
-            document.querySelectorAll(".game-tab").forEach(b => b.classList.toggle("active", b.textContent.toLowerCase().includes(game === "cs" ? "counter" : "dota")));
-            renderAll();
-        }
-        function openTeamModal(game, id) {
-            const team = defaultTeams[game].find(t => t.id === id);
-            if (!team) return;
-            const statLabel = game === "cs" ? "FACEIT" : "Dotabuff";
-            document.getElementById("mLogo").textContent = team.tag;
-            document.getElementById("mName").textContent = team.name;
-            document.getElementById("mPts").textContent = `${team.pts} TOTV Points`;
-            document.getElementById("mPlayers").innerHTML = team.players.map(p => `
-                <div class="p-list-item">
-                    <div><strong>${p.nick}</strong> <span style="color:var(--text-muted); font-size:12px;">(${p.role})</span></div>
-                    <div class="p-links"><a href="${p.steam}" target="_blank">Steam ↗</a><a href="${p.stat}" target="_blank">${statLabel} ↗</a></div>
-                </div>
-            `).join("");
-            document.getElementById("teamModal").classList.add("open");
-        }
-        function closeTeamModal() { document.getElementById("teamModal").classList.remove("open"); }
+        // === НАСТРОЙКИ DISCORD ===
+        const WEBHOOK_URL = "ТВОЯ_ССЫЛКА_ВЕБХУКА";
+        const SERVER_ID = "1092877622318477384";
+        // =========================
+
+        document.getElementById("discordWidget").src = "https://discord.com" + SERVER_ID + "&theme=dark";
+
         const canvas = document.getElementById("bg-canvas"), ctx = canvas.getContext("2d");
         let particles = [], mouse = { x: null, y: null };
         function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
@@ -322,24 +218,74 @@
         }
         function toggleTheme() { applyTheme(document.body.classList.contains("light-theme") ? "dark" : "light"); }
         applyTheme(localStorage.getItem("totv_theme") || "dark");
+
         const dict = {
-            ru: { navHome: "Главная", navRating: "Рейтинг", navBracket: "Сетка", navHall: "Зал славы", navDs: "Регистрация & DS →", heroTitle: "Добро пожаловать на TOTV", heroDesc: "Платформа новостей, статистики и рейтинга киберспортивных турниров серверов The Order & ИгРоМаНиЯ.", topTitle: "Топ 3 Месяца", matchesTitle: "Ближайшие матчи", thTeam: "Команда", thRoster: "Состав", thPts: "Очки", bsTitle: "История Blue Squirrel", bsDesc: "Архив достижений и история легендарного состава.", footerTxt: "© 2026 TOTV. Все права защищены." },
-            en: { navHome: "Home", navRating: "Rating", navBracket: "Bracket", navHall: "Hall of Fame", navDs: "Register & DS →", heroTitle: "Welcome to TOTV", heroDesc: "Esports news, stats, and tournament rankings of The Order & IgRoMaNiYa servers.", topTitle: "Top 3 of the Month", matchesTitle: "Upcoming Matches", thTeam: "Team", thRoster: "Roster", thPts: "Points", bsTitle: "History of Blue Squirrel", bsDesc: "Archive of achievements and history of the legendary roster.", footerTxt: "© 2026 TOTV. All rights reserved." }
+            ru: { rulesBtn: "📜 Правила турнира", backBtn: "← На главную", regTitle: "Регистрация на турнир", regSub: "Выберите дисциплину — поля автоматически подстроятся под нужные ссылки (FACEIT для CS или Dotabuff для Dota 2).", lblGame: "Дисциплина турнира", lblTeam: "Название команды", lblTag: "Тег (2–5 букв)", lblCap: "Discord капитана", lblSub: "Запасной игрок (необязательно)", lblRoster: "Основной состав (5 игроков)", agree1: "Я согласен с", agreeLink: "правилами турнира TOTV", agree2: ", включая случайное распределение матчей по времени в течение дня.", btnSend: "Отправить заявку в Discord", dsSub: "Заходи в Discord, чтобы следить за турнирной сеткой, расписанием матчей и общаться с участниками.", modalTitle: "📜 Правила турнира TOTV", modalClose: "Понятно, закрыть" },
+            en: { rulesBtn: "📜 Tournament Rules", backBtn: "← Back to Home", regTitle: "Tournament Registration", regSub: "Select a game — fields will automatically adapt to required links (FACEIT for CS or Dotabuff for Dota 2).", lblGame: "Game Discipline", lblTeam: "Team Name", lblTag: "Tag (2–5 chars)", lblCap: "Captain Discord", lblSub: "Substitute (optional)", lblRoster: "Main Roster (5 players)", agree1: "I agree with the", agreeLink: "TOTV tournament rules", agree2: ", including random match scheduling throughout the day.", btnSend: "Send Application to Discord", dsSub: "Join our Discord to follow the tournament bracket, match schedule, and chat with players.", modalTitle: "📜 TOTV Tournament Rules", modalClose: "Got it, close" }
         };
+
         function setLang(lang) {
             localStorage.setItem("totv_lang", lang);
             document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
             document.getElementById("btn-en").classList.toggle("active", lang === "en");
             document.querySelectorAll("[data-t]").forEach(el => { const k = el.getAttribute("data-t"); if (dict[lang][k]) el.textContent = dict[lang][k]; });
+            renderPlayers(lang);
+            updateFormFields();
         }
-        function openPage(pageId, btn) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(pageId).classList.add('active');
-            btn.classList.add('active');
+        function toggleRules(show) { document.getElementById("rulesModal").classList.toggle("open", show); }
+        function renderPlayers(lang = "ru") {
+            const container = document.getElementById("playersContainer");
+            let html = "";
+            for (let i = 1; i <= 5; i++) {
+                const roleLabel = lang === "ru" ? (i === 1 ? "Игрок #1 (Капитан)" : `Игрок #${i}`) : (i === 1 ? "Player #1 (Captain)" : `Player #${i}`);
+                const nickPh = lang === "ru" ? "Никнейм" : "Nickname";
+                const steamPh = lang === "ru" ? "Ссылка на Steam" : "Steam Profile URL";
+                html += `<div class="player-block"><div class="player-title">${roleLabel}</div><div class="player-grid"><input type="text" id="p_nick_${i}" class="form-input" placeholder="${nickPh}" required><input type="url" id="p_steam_${i}" class="form-input" placeholder="${steamPh}" required><input type="url" id="p_stat_${i}" class="form-input stat-input" placeholder="FACEIT URL" required></div></div>`;
+            }
+            container.innerHTML = html;
         }
-        renderAll();
+        function updateFormFields() {
+            const game = document.getElementById("game").value;
+            const lang = localStorage.getItem("totv_lang") || "ru";
+            const ph = game === "Counter-Strike" ? (lang === "ru" ? "Ссылка на FACEIT" : "FACEIT Profile URL") : (lang === "ru" ? "Ссылка на Dotabuff" : "Dotabuff Profile URL");
+            document.querySelectorAll(".stat-input").forEach(input => input.placeholder = ph);
+        }
         setLang(localStorage.getItem("totv_lang") || "ru");
+
+        document.getElementById("dsForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById("btn"), status = document.getElementById("status");
+            const game = document.getElementById("game").value;
+            const statName = game === "Counter-Strike" ? "FACEIT" : "Dotabuff";
+            btn.disabled = true; btn.textContent = "...";
+            let rosterText = "";
+            for (let i = 1; i <= 5; i++) {
+                const nick = document.getElementById(`p_nick_${i}`).value;
+                const steam = document.getElementById(`p_steam_${i}`).value;
+                const stat = document.getElementById(`p_stat_${i}`).value;
+                rosterText += `**${i}. ${i === 1 ? "👑 " : ""}${nick}** — [Steam](${steam}) | [${statName}](${stat})\n`;
+            }
+            const sub = document.getElementById("subPlayer").value.trim() || "Нет";
+            const payload = {
+                embeds: [{
+                    title: `🏆 Новая заявка на турнир (${game})`, color: 9647082,
+                    fields: [
+                        { name: "Команда", value: `${document.getElementById("team").value} [${document.getElementById("tag").value}]`, inline: true },
+                        { name: "Капитан", value: document.getElementById("captain").value, inline: true },
+                        { name: "Состав", value: rosterText, inline: false },
+                        { name: "Запасной", value: sub, inline: false },
+                        { name: "Регламент", value: "✅ Согласие подтверждено", inline: false }
+                    ],
+                    footer: { text: "TOTV Esports Platform" }
+                }]
+            };
+            try {
+                const res = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+                if (res.ok) { status.style.color = "#4ade80"; status.textContent = "✅ Отправлено в Discord!"; e.target.reset(); updateFormFields(); }
+                else throw new Error();
+            } catch { status.style.color = "#f87171"; status.textContent = "❌ Ошибка! Проверь WEBHOOK_URL."; }
+            btn.disabled = false; setLang(localStorage.getItem("totv_lang") || "ru");
+        });
     </script>
 </body>
 </html>
