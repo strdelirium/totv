@@ -20,22 +20,29 @@
             --border-hover: rgba(192, 132, 252, 0.55);
             --line-rgb: 168, 85, 247;
         }
-        body.light-theme {
-            --bg-main: #f5f3fa;
-            --bg-surface: rgba(255, 255, 255, 0.9);
-            --bg-elevated: rgba(243, 239, 252, 0.95);
-            --header-bg: rgba(245, 243, 250, 0.88);
-            --accent: #7e22ce;
-            --accent-bright: #9333ea;
-            --accent-soft: rgba(126, 34, 206, 0.1);
-            --text-main: #171522;
-            --text-muted: #625c7a;
-            --border: rgba(126, 34, 206, 0.16);
-            --border-hover: rgba(126, 34, 206, 0.5);
-            --line-rgb: 126, 34, 206;
+            body.light-theme {
+            --bg-main: #edeaf6;
+            --bg-surface: rgba(248, 246, 253, 0.92);
+            --bg-elevated: rgba(235, 230, 248, 0.95);
+            --header-bg: rgba(237, 234, 246, 0.88);
+            --accent: #5b21b6;
+            --accent-bright: #6d28d9;
+            --accent-soft: rgba(91, 33, 182, 0.15);
+            --text-main: #161224;
+            --text-muted: #524a6e;
+            --border: rgba(46, 16, 101, 0.22);
+            --border-hover: rgba(91, 33, 182, 0.55);
+            --line-rgb: 91, 33, 182;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Inter', sans-serif; background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; overflow-x: hidden; transition: 0.25s; }
+          * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        color 0.35s ease,
+                        box-shadow 0.45s ease;
+        }
         #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
         header { background: var(--header-bg); backdrop-filter: blur(14px); padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 12px; }
         .left-head { display: flex; align-items: center; gap: 16px; }
