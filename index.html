@@ -8,30 +8,30 @@
     <style>
         :root {
             --bg-main: #09080f;
-            --bg-surface: rgba(19, 17, 29, 0.82);
-            --bg-elevated: rgba(30, 26, 48, 0.85);
+            --bg-surface: rgba(19, 17, 29, 0.85);
+            --bg-elevated: rgba(30, 26, 48, 0.9);
             --header-bg: rgba(9, 8, 15, 0.85);
             --accent: #9333ea;
             --accent-bright: #c084fc;
             --accent-soft: rgba(147, 51, 234, 0.16);
             --text-main: #f4f2fa;
             --text-muted: #948ea8;
-            --border: rgba(168, 85, 247, 0.18);
+            --border: rgba(168, 85, 247, 0.2);
             --border-hover: rgba(192, 132, 252, 0.55);
             --line-rgb: 168, 85, 247;
         }
-               body.light-theme {
-            --bg-main: #edeaf6;
-            --bg-surface: rgba(248, 246, 253, 0.92);
-            --bg-elevated: rgba(235, 230, 248, 0.95);
-            --header-bg: rgba(237, 234, 246, 0.88);
+        body.light-theme {
+            --bg-main: #ebe7f5;
+            --bg-surface: rgba(236, 232, 248, 0.92);
+            --bg-elevated: rgba(222, 215, 240, 0.95);
+            --header-bg: rgba(235, 231, 245, 0.9);
             --accent: #5b21b6;
             --accent-bright: #6d28d9;
-            --accent-soft: rgba(91, 33, 182, 0.15);
+            --accent-soft: rgba(91, 33, 182, 0.16);
             --text-main: #161224;
-            --text-muted: #524a6e;
-            --border: rgba(46, 16, 101, 0.22);
-            --border-hover: rgba(91, 33, 182, 0.55);
+            --text-muted: #4c4469;
+            --border: rgba(46, 16, 101, 0.25);
+            --border-hover: rgba(91, 33, 182, 0.6);
             --line-rgb: 91, 33, 182;
         }
         * {
@@ -43,53 +43,12 @@
                         color 0.35s ease,
                         box-shadow 0.45s ease;
         }
-        #bg-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
-        header {
-            background: var(--header-bg);
-            backdrop-filter: blur(14px);
-            padding: 14px 32px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
+        #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        header { background: var(--header-bg); backdrop-filter: blur(14px); padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 12px; }
         .left-head { display: flex; align-items: center; gap: 16px; }
-        .controls-group {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            background: var(--bg-surface);
-            padding: 4px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-        }
-        .ctrl-btn {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 5px 9px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: 0.15s;
-        }
+        .controls-group { display: flex; align-items: center; gap: 4px; background: var(--bg-surface); padding: 4px; border-radius: 8px; border: 1px solid var(--border); }
+        .ctrl-btn { display: flex; align-items: center; gap: 6px; background: transparent; border: none; color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 6px; cursor: pointer; }
         .ctrl-btn:hover { color: var(--text-main); background: var(--bg-elevated); }
         .ctrl-btn.active { background: var(--accent-soft); color: var(--accent-bright); }
         .ctrl-btn:active { transform: scale(0.93); }
@@ -99,32 +58,8 @@
         .logo-text { font-family: 'Rajdhani', sans-serif; font-size: 25px; font-weight: 700; letter-spacing: 2px; color: var(--text-main); }
         .logo-text span { color: var(--accent-bright); }
         nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-        .btn-ui {
-            position: relative;
-            overflow: hidden;
-            background: transparent;
-            border: 1px solid transparent;
-            color: var(--text-muted);
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 600;
-            padding: 8px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            text-decoration: none;
-            transition: transform 0.12s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-            user-select: none;
-        }
-        .btn-ui::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 0;
-            height: 2px;
-            background: var(--accent-bright);
-            transition: width 0.25s ease, left 0.25s ease;
-        }
+        .btn-ui { position: relative; overflow: hidden; background: transparent; border: 1px solid transparent; color: var(--text-muted); font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer; text-decoration: none; user-select: none; }
+        .btn-ui::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 2px; background: var(--accent-bright); transition: width 0.25s ease, left 0.25s ease; }
         .btn-ui:hover::after, .btn-ui.active::after { width: 70%; left: 15%; }
         .btn-ui:hover { color: var(--text-main); background: var(--bg-surface); border-color: var(--border); }
         .btn-ui.active { color: var(--accent-bright); background: var(--accent-soft); border-color: var(--border-hover); }
@@ -135,32 +70,15 @@
         .page { display: none; animation: fadeIn 0.3s ease; }
         .page.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        .hero {
-            background: var(--bg-surface);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--border);
-            border-left: 3px solid var(--accent-bright);
-            border-radius: 12px;
-            padding: 28px 32px;
-            margin-bottom: 36px;
-            position: relative;
-            overflow: hidden;
-        }
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 60%; height: 1px;
-            background: linear-gradient(90deg, transparent, var(--accent-bright), transparent);
-            animation: scanLine 4s infinite linear;
-        }
+        .hero { background: var(--bg-surface); backdrop-filter: blur(10px); border: 1px solid var(--border); border-left: 3px solid var(--accent-bright); border-radius: 12px; padding: 28px 32px; margin-bottom: 36px; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 1px; background: linear-gradient(90deg, transparent, var(--accent-bright), transparent); animation: scanLine 4s infinite linear; }
         @keyframes scanLine { 0% { left: -60%; } 100% { left: 120%; } }
         .hero h1 { font-size: 25px; font-weight: 700; margin-bottom: 8px; }
         .hero p { color: var(--text-muted); line-height: 1.6; font-size: 14px; max-width: 720px; }
         .section-title { font-family: 'Rajdhani', sans-serif; font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-main); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
         .section-title::before { content: ''; width: 14px; height: 2px; background: var(--accent-bright); }
         .top3-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 40px; }
-        .card { background: var(--bg-surface); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 12px; padding: 20px; transition: border-color 0.2s ease, transform 0.2s ease; }
+        .card { background: var(--bg-surface); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 12px; padding: 20px; transition: transform 0.2s ease, background-color 0.45s ease, border-color 0.45s ease; }
         .card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
         .rank-badge { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
         .points-pill { background: var(--accent-soft); color: var(--accent-bright); border: 1px solid var(--border); padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 600; }
@@ -253,99 +171,50 @@
         </section>
     </main>
     <footer data-t="footerTxt">© 2026 TOTV. Все права защищены. | The Order & ИгРоМаНиЯ</footer>
-
     <script>
-        // Анимированные линии и точки, реагирующие на курсор
         const canvas = document.getElementById("bg-canvas");
         const ctx = canvas.getContext("2d");
-        let particles = [];
-        let mouse = { x: null, y: null };
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener("resize", resizeCanvas);
-        resizeCanvas();
-
+        let particles = [], mouse = { x: null, y: null };
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener("resize", resizeCanvas); resizeCanvas();
         window.addEventListener("mousemove", e => { mouse.x = e.x; mouse.y = e.y; });
         window.addEventListener("mouseout", () => { mouse.x = null; mouse.y = null; });
-
         for (let i = 0; i < 45; i++) {
-            particles.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                vx: (Math.random() - 0.5) * 0.45,
-                vy: (Math.random() - 0.5) * 0.45,
-                size: Math.random() * 1.8 + 0.8
-            });
+            particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45, size: Math.random() * 1.8 + 0.8 });
         }
-
         function animateLines() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             const rgb = getComputedStyle(document.body).getPropertyValue("--line-rgb").trim();
             for (let i = 0; i < particles.length; i++) {
                 let p = particles[i];
-
-                // Космическая инерция: плавное торможение до базовой скорости дрейфа
                 let speed = Math.hypot(p.vx, p.vy);
-                if (speed > 0.65) {
-                    p.vx *= 0.992;
-                    p.vy *= 0.992;
-                }
-
-                // Гравитационный разгон при нахождении курсора в радиусе
+                if (speed > 0.65) { p.vx *= 0.992; p.vy *= 0.992; }
                 if (mouse.x !== null) {
-                    let dx = mouse.x - p.x;
-                    let dy = mouse.y - p.y;
-                    let mDist = Math.hypot(dx, dy);
+                    let dx = mouse.x - p.x, dy = mouse.y - p.y, mDist = Math.hypot(dx, dy);
                     if (mDist < 160 && mDist > 5) {
                         let pull = (1 - mDist / 160) * 0.035;
-                        p.vx += (dx / mDist) * pull;
-                        p.vy += (dy / mDist) * pull;
+                        p.vx += (dx / mDist) * pull; p.vy += (dy / mDist) * pull;
                     }
                 }
-
-                // Ограничитель максимальной скорости, чтобы не улетали в гиперпространство
-                let maxSpeed = 3.2;
-                let currentSpeed = Math.hypot(p.vx, p.vy);
-                if (currentSpeed > maxSpeed) {
-                    p.vx = (p.vx / currentSpeed) * maxSpeed;
-                    p.vy = (p.vy / currentSpeed) * maxSpeed;
-                }
-
-                p.x += p.vx;
-                p.y += p.vy;
+                let maxSpeed = 3.2, currentSpeed = Math.hypot(p.vx, p.vy);
+                if (currentSpeed > maxSpeed) { p.vx = (p.vx / currentSpeed) * maxSpeed; p.vy = (p.vy / currentSpeed) * maxSpeed; }
+                p.x += p.vx; p.y += p.vy;
                 if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
                 if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${rgb}, 0.45)`;
-                ctx.fill();
-
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${rgb}, 0.45)`; ctx.fill();
                 for (let j = i + 1; j < particles.length; j++) {
-                    let p2 = particles[j];
-                    let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    let p2 = particles[j], dist = Math.hypot(p.x - p2.x, p.y - p2.y);
                     if (dist < 120) {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = `rgba(${rgb}, ${0.15 * (1 - dist / 120)})`;
-                        ctx.lineWidth = 0.8;
-                        ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(${rgb}, ${0.15 * (1 - dist / 120)})`; ctx.lineWidth = 0.8; ctx.stroke();
                     }
                 }
-
                 if (mouse.x !== null) {
                     let mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
                     if (mDist < 160) {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(mouse.x, mouse.y);
-                        ctx.strokeStyle = `rgba(${rgb}, ${0.45 * (1 - mDist / 160)})`;
-                        ctx.lineWidth = 1.1;
-                        ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
+                        ctx.strokeStyle = `rgba(${rgb}, ${0.45 * (1 - mDist / 160)})`; ctx.lineWidth = 1.1; ctx.stroke();
                     }
                 }
             }
@@ -353,16 +222,13 @@
         }
         animateLines();
 
-        // Тема и язык
         function applyTheme(theme) {
             const isLight = theme === "light";
             document.body.classList.toggle("light-theme", isLight);
             document.getElementById("theme-btn").textContent = isLight ? "🌙" : "☀️";
             localStorage.setItem("totv_theme", theme);
         }
-        function toggleTheme() {
-            applyTheme(document.body.classList.contains("light-theme") ? "dark" : "light");
-        }
+        function toggleTheme() { applyTheme(document.body.classList.contains("light-theme") ? "dark" : "light"); }
         applyTheme(localStorage.getItem("totv_theme") || "dark");
 
         const dict = {
