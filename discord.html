@@ -20,21 +20,21 @@
             --border-hover: rgba(192, 132, 252, 0.55);
             --line-rgb: 168, 85, 247;
         }
-            body.light-theme {
-            --bg-main: #edeaf6;
-            --bg-surface: rgba(248, 246, 253, 0.92);
-            --bg-elevated: rgba(235, 230, 248, 0.95);
-            --header-bg: rgba(237, 234, 246, 0.88);
+        body.light-theme {
+            --bg-main: #ebe7f5;
+            --bg-surface: rgba(236, 232, 248, 0.92);
+            --bg-elevated: rgba(222, 215, 240, 0.95);
+            --header-bg: rgba(235, 231, 245, 0.9);
             --accent: #5b21b6;
             --accent-bright: #6d28d9;
-            --accent-soft: rgba(91, 33, 182, 0.15);
+            --accent-soft: rgba(91, 33, 182, 0.16);
             --text-main: #161224;
-            --text-muted: #524a6e;
-            --border: rgba(46, 16, 101, 0.22);
-            --border-hover: rgba(91, 33, 182, 0.55);
+            --text-muted: #4c4469;
+            --border: rgba(46, 16, 101, 0.25);
+            --border-hover: rgba(91, 33, 182, 0.6);
             --line-rgb: 91, 33, 182;
         }
-          * {
+        * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -43,11 +43,12 @@
                         color 0.35s ease,
                         box-shadow 0.45s ease;
         }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
         #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
         header { background: var(--header-bg); backdrop-filter: blur(14px); padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 12px; }
         .left-head { display: flex; align-items: center; gap: 16px; }
         .controls-group { display: flex; align-items: center; gap: 4px; background: var(--bg-surface); padding: 4px; border-radius: 8px; border: 1px solid var(--border); }
-        .ctrl-btn { display: flex; align-items: center; gap: 6px; background: transparent; border: none; color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 6px; cursor: pointer; transition: 0.15s; }
+        .ctrl-btn { display: flex; align-items: center; gap: 6px; background: transparent; border: none; color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 6px; cursor: pointer; }
         .ctrl-btn:hover { color: var(--text-main); background: var(--bg-elevated); }
         .ctrl-btn.active { background: var(--accent-soft); color: var(--accent-bright); }
         .ctrl-btn:active { transform: scale(0.93); }
@@ -57,7 +58,7 @@
         .logo-text { font-family: 'Rajdhani', sans-serif; font-size: 25px; font-weight: 700; letter-spacing: 2px; color: var(--text-main); }
         .logo-text span { color: var(--accent-bright); }
         .header-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-        .btn-ui { position: relative; overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-main); font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer; text-decoration: none; transition: 0.15s; user-select: none; }
+        .btn-ui { position: relative; overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-main); font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer; text-decoration: none; user-select: none; }
         .btn-ui:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
         .btn-ui:active { transform: scale(0.95); }
         main { max-width: 1120px; margin: 35px auto; padding: 0 20px; position: relative; z-index: 1; }
@@ -68,7 +69,7 @@
         p.sub { color: var(--text-muted); font-size: 13px; margin-bottom: 20px; line-height: 1.5; }
         .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         @media (max-width: 550px) { .form-row-2 { grid-template-columns: 1fr; } }
-        .form-input { width: 100%; padding: 11px 14px; margin-bottom: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-main); font-family: inherit; font-size: 13px; transition: 0.2s; }
+        .form-input { width: 100%; padding: 11px 14px; margin-bottom: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-main); font-family: inherit; font-size: 13px; }
         .form-input:focus { outline: none; border-color: var(--accent-bright); }
         label.field-label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.6px; }
         .player-block { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
@@ -79,7 +80,7 @@
         .agree-box { display: flex; align-items: flex-start; gap: 10px; margin: 16px 0; font-size: 13px; color: var(--text-muted); line-height: 1.4; }
         .agree-box input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; margin-top: 2px; flex-shrink: 0; }
         .rules-link { color: var(--accent-bright); text-decoration: underline; cursor: pointer; font-weight: 600; }
-        .btn-submit { width: 100%; background: var(--accent); color: #fff; border: none; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: 0.15s; }
+        .btn-submit { width: 100%; background: var(--accent); color: #fff; border: none; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
         .btn-submit:hover { background: var(--accent-bright); }
         .btn-submit:active { transform: scale(0.98); }
         #status { margin-top: 14px; font-weight: 600; font-size: 13px; text-align: center; }
@@ -184,12 +185,12 @@
         </div>
     </div>
     <script>
-        // === НАСТРОЙКИ DISCORD (ВПИШИ СВОИ ДАННЫЕ СЮДА) ===
-        const WEBHOOK_URL = "https://discord.com/api/webhooks/1575601744107540520/nnijqIVjiu1zfuQkndqiUwuI8nuQdKflKrdJmOb329z55XkM00ea1R7BJlTFqWSJd7l_";
+        // === НАСТРОЙКИ DISCORD (ВПИШИ СВОЙ НОВЫЙ ВЕБХУК СЮДА) ===
+        const WEBHOOK_URL = "ТВОЯ_ССЫЛКА_ВЕБХУКА";
         const SERVER_ID = "1092877622318477384";
-        // =================================================
+        // ========================================================
 
-        document.getElementById("discordWidget").src = "https://discord.com/widget?id=" + SERVER_ID + "&theme=dark";
+        document.getElementById("discordWidget").src = "https://discord.com" + SERVER_ID + "&theme=dark";
 
         const canvas = document.getElementById("bg-canvas");
         const ctx = canvas.getContext("2d");
@@ -204,68 +205,36 @@
         function animateLines() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             const rgb = getComputedStyle(document.body).getPropertyValue("--line-rgb").trim();
-                   for (let i = 0; i < particles.length; i++) {
+            for (let i = 0; i < particles.length; i++) {
                 let p = particles[i];
-
-                // Космическая инерция: плавное торможение до базовой скорости дрейфа
                 let speed = Math.hypot(p.vx, p.vy);
-                if (speed > 0.65) {
-                    p.vx *= 0.992;
-                    p.vy *= 0.992;
-                }
-
-                // Гравитационный разгон при нахождении курсора в радиусе
+                if (speed > 0.65) { p.vx *= 0.992; p.vy *= 0.992; }
                 if (mouse.x !== null) {
-                    let dx = mouse.x - p.x;
-                    let dy = mouse.y - p.y;
-                    let mDist = Math.hypot(dx, dy);
+                    let dx = mouse.x - p.x, dy = mouse.y - p.y, mDist = Math.hypot(dx, dy);
                     if (mDist < 160 && mDist > 5) {
                         let pull = (1 - mDist / 160) * 0.035;
-                        p.vx += (dx / mDist) * pull;
-                        p.vy += (dy / mDist) * pull;
+                        p.vx += (dx / mDist) * pull; p.vy += (dy / mDist) * pull;
                     }
                 }
-
-                // Ограничитель максимальной скорости, чтобы не улетали в гиперпространство
-                let maxSpeed = 3.2;
-                let currentSpeed = Math.hypot(p.vx, p.vy);
-                if (currentSpeed > maxSpeed) {
-                    p.vx = (p.vx / currentSpeed) * maxSpeed;
-                    p.vy = (p.vy / currentSpeed) * maxSpeed;
-                }
-
-                p.x += p.vx;
-                p.y += p.vy;
+                let maxSpeed = 3.2, currentSpeed = Math.hypot(p.vx, p.vy);
+                if (currentSpeed > maxSpeed) { p.vx = (p.vx / currentSpeed) * maxSpeed; p.vy = (p.vy / currentSpeed) * maxSpeed; }
+                p.x += p.vx; p.y += p.vy;
                 if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
                 if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${rgb}, 0.45)`;
-                ctx.fill();
-
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${rgb}, 0.45)`; ctx.fill();
                 for (let j = i + 1; j < particles.length; j++) {
-                    let p2 = particles[j];
-                    let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    let p2 = particles[j], dist = Math.hypot(p.x - p2.x, p.y - p2.y);
                     if (dist < 120) {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = `rgba(${rgb}, ${0.15 * (1 - dist / 120)})`;
-                        ctx.lineWidth = 0.8;
-                        ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(${rgb}, ${0.15 * (1 - dist / 120)})`; ctx.lineWidth = 0.8; ctx.stroke();
                     }
                 }
-
                 if (mouse.x !== null) {
                     let mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
                     if (mDist < 160) {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(mouse.x, mouse.y);
-                        ctx.strokeStyle = `rgba(${rgb}, ${0.45 * (1 - mDist / 160)})`;
-                        ctx.lineWidth = 1.1;
-                        ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
+                        ctx.strokeStyle = `rgba(${rgb}, ${0.45 * (1 - mDist / 160)})`; ctx.lineWidth = 1.1; ctx.stroke();
                     }
                 }
             }
@@ -368,10 +337,3 @@
             try {
                 const res = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
                 if (res.ok) { status.style.color = "#4ade80"; status.textContent = "✅ Отправлено в Discord!"; e.target.reset(); updateFormFields(); }
-                else throw new Error();
-            } catch { status.style.color = "#f87171"; status.textContent = "❌ Ошибка! Проверь WEBHOOK_URL."; }
-            btn.disabled = false; setLang(localStorage.getItem("totv_lang") || "ru");
-        });
-    </script>
-</body>
-</html>
