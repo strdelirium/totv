@@ -10,7 +10,7 @@
             --bg-main: #09080f;
             --bg-surface: rgba(19, 17, 29, 0.85);
             --bg-elevated: rgba(30, 26, 48, 0.9);
-            --header-bg: rgba(9, 8, 15, 0.85);
+            --header-bg: rgba(9, 8, 15, 0.88);
             --accent: #9333ea;
             --accent-bright: #c084fc;
             --accent-soft: rgba(147, 51, 234, 0.16);
@@ -34,63 +34,75 @@
             --border-hover: rgba(91, 33, 182, 0.6);
             --line-rgb: 91, 33, 182;
         }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                        border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                        color 0.35s ease,
-                        box-shadow 0.45s ease;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, color 0.35s ease; }
         body { font-family: 'Inter', sans-serif; background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
         #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-        header { background: var(--header-bg); backdrop-filter: blur(14px); padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 12px; }
-        .left-head { display: flex; align-items: center; gap: 16px; }
+        header { background: var(--header-bg); backdrop-filter: blur(14px); padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 10px; }
+        .left-head { display: flex; align-items: center; gap: 14px; }
         .controls-group { display: flex; align-items: center; gap: 4px; background: var(--bg-surface); padding: 4px; border-radius: 8px; border: 1px solid var(--border); }
-        .ctrl-btn { display: flex; align-items: center; gap: 6px; background: transparent; border: none; color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 6px; cursor: pointer; }
+        .ctrl-btn { display: flex; align-items: center; gap: 5px; background: transparent; border: none; color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 600; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
         .ctrl-btn:hover { color: var(--text-main); background: var(--bg-elevated); }
         .ctrl-btn.active { background: var(--accent-soft); color: var(--accent-bright); }
-        .ctrl-btn:active { transform: scale(0.93); }
-        .flag-icon { width: 16px; height: 12px; border-radius: 2px; flex-shrink: 0; }
+        .flag-icon { width: 16px; height: 12px; border-radius: 2px; }
         .logo-wrap { display: flex; align-items: center; gap: 10px; }
         .site-logo { width: 34px; height: 34px; border-radius: 7px; object-fit: cover; border: 1px solid var(--border); }
-        .logo-text { font-family: 'Rajdhani', sans-serif; font-size: 25px; font-weight: 700; letter-spacing: 2px; color: var(--text-main); }
+        .logo-text { font-family: 'Rajdhani', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 2px; }
         .logo-text span { color: var(--accent-bright); }
-        nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-        .btn-ui { position: relative; overflow: hidden; background: transparent; border: 1px solid transparent; color: var(--text-muted); font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer; text-decoration: none; user-select: none; }
-        .btn-ui::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 2px; background: var(--accent-bright); transition: width 0.25s ease, left 0.25s ease; }
-        .btn-ui:hover::after, .btn-ui.active::after { width: 70%; left: 15%; }
+        nav { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+        .btn-ui { background: transparent; border: 1px solid transparent; color: var(--text-muted); font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 8px; cursor: pointer; text-decoration: none; }
         .btn-ui:hover { color: var(--text-main); background: var(--bg-surface); border-color: var(--border); }
         .btn-ui.active { color: var(--accent-bright); background: var(--accent-soft); border-color: var(--border-hover); }
-        .btn-ui:active { transform: scale(0.95); }
         .ds-link { border-color: var(--border); color: var(--text-main); background: var(--bg-surface); }
-        .ds-link:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
-        main { max-width: 1020px; margin: 40px auto; padding: 0 20px; position: relative; z-index: 1; }
+        main { max-width: 1060px; margin: 35px auto; padding: 0 20px; position: relative; z-index: 1; }
         .page { display: none; animation: fadeIn 0.3s ease; }
         .page.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        .hero { background: var(--bg-surface); backdrop-filter: blur(10px); border: 1px solid var(--border); border-left: 3px solid var(--accent-bright); border-radius: 12px; padding: 28px 32px; margin-bottom: 36px; position: relative; overflow: hidden; }
-        .hero::before { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 1px; background: linear-gradient(90deg, transparent, var(--accent-bright), transparent); animation: scanLine 4s infinite linear; }
-        @keyframes scanLine { 0% { left: -60%; } 100% { left: 120%; } }
-        .hero h1 { font-size: 25px; font-weight: 700; margin-bottom: 8px; }
-        .hero p { color: var(--text-muted); line-height: 1.6; font-size: 14px; max-width: 720px; }
-        .section-title { font-family: 'Rajdhani', sans-serif; font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-main); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .hero { background: var(--bg-surface); backdrop-filter: blur(10px); border: 1px solid var(--border); border-left: 3px solid var(--accent-bright); border-radius: 12px; padding: 26px 30px; margin-bottom: 32px; }
+        .hero h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+        .hero p { color: var(--text-muted); line-height: 1.6; font-size: 14px; }
+        .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+        .section-title { font-family: 'Rajdhani', sans-serif; font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; display: flex; align-items: center; gap: 10px; }
         .section-title::before { content: ''; width: 14px; height: 2px; background: var(--accent-bright); }
-        .top3-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 40px; }
-        .card { background: var(--bg-surface); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 12px; padding: 20px; transition: transform 0.2s ease, background-color 0.45s ease, border-color 0.45s ease; }
+        .game-tabs { display: flex; gap: 6px; background: var(--bg-surface); padding: 4px; border-radius: 8px; border: 1px solid var(--border); }
+        .game-tab { background: transparent; border: none; color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+        .game-tab.active { background: var(--accent); color: #fff; }
+        .top3-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 36px; }
+        .card { background: var(--bg-surface); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 12px; padding: 20px; transition: transform 0.2s ease, border-color 0.2s ease; }
+        .card.clickable { cursor: pointer; }
         .card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
         .rank-badge { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-        .points-pill { background: var(--accent-soft); color: var(--accent-bright); border: 1px solid var(--border); padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 600; }
-        .team-name { font-size: 19px; font-weight: 700; margin-bottom: 12px; }
+        .points-pill { background: var(--accent-soft); color: var(--accent-bright); border: 1px solid var(--border); padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+        .team-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .team-logo-mini { width: 32px; height: 32px; border-radius: 6px; background: var(--bg-elevated); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: var(--accent-bright); overflow: hidden; }
+        .team-name { font-size: 18px; font-weight: 700; }
         .roster { display: flex; flex-wrap: wrap; gap: 6px; }
         .player-tag { background: var(--bg-elevated); border: 1px solid var(--border); padding: 4px 8px; border-radius: 6px; font-size: 12px; color: var(--text-muted); }
+        .matches-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 36px; }
+        .match-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; justify-content: space-between; align-items: center; }
+        .match-teams { font-weight: 700; font-size: 14px; }
+        .match-meta { text-align: right; font-size: 12px; color: var(--text-muted); }
+        .live-badge { display: inline-block; background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; margin-bottom: 4px; }
         .table-wrapper { background: var(--bg-surface); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; }
         th { color: var(--text-muted); font-size: 12px; font-weight: 600; text-transform: uppercase; padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); }
         td { padding: 15px 18px; border-top: 1px solid var(--border); font-size: 14px; }
-        tr:hover td { background: var(--bg-elevated); }
+        tr.team-row { cursor: pointer; }
+        tr.team-row:hover td { background: var(--bg-elevated); }
         .pts-cell { font-weight: 700; color: var(--accent-bright); }
+        .bracket { display: flex; gap: 36px; overflow-x: auto; padding: 10px 0 20px; align-items: center; }
+        .round { display: flex; flex-direction: column; gap: 24px; min-width: 240px; }
+        .round-title { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; letter-spacing: 1px; }
+        .b-match { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+        .b-team { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--border); }
+        .b-team:last-child { border-bottom: none; }
+        .b-team.win { color: var(--accent-bright); background: var(--accent-soft); }
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(5, 3, 10, 0.8); backdrop-filter: blur(8px); z-index: 200; justify-content: center; align-items: center; padding: 20px; }
+        .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+        .modal-card { background: var(--bg-surface); border: 1px solid var(--border-hover); border-radius: 14px; max-width: 540px; width: 100%; padding: 26px; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
+        .close-modal { background: none; border: none; color: var(--text-main); font-size: 24px; cursor: pointer; }
+        .p-list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; font-size: 13px; }
+        .p-links a { color: var(--accent-bright); text-decoration: none; font-weight: 600; margin-left: 10px; font-size: 12px; }
         footer { text-align: center; padding: 24px; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--border); margin-top: 60px; position: relative; z-index: 1; }
     </style>
 </head>
@@ -99,16 +111,10 @@
     <header>
         <div class="left-head">
             <div class="controls-group">
-                <button class="ctrl-btn active" id="btn-ru" onclick="setLang('ru')">
-                    <svg class="flag-icon" viewBox="0 0 9 6"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039a6"/><rect y="4" width="9" height="2" fill="#d52b1e"/></svg>
-                    RU
-                </button>
-                <button class="ctrl-btn" id="btn-en" onclick="setLang('en')">
-                    <svg class="flag-icon" viewBox="0 0 60 30"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
-                    EN
-                </button>
-                <span style="color: var(--border); margin: 0 2px;">|</span>
-                <button class="ctrl-btn" id="theme-btn" onclick="toggleTheme()" title="Сменить тему">☀️</button>
+                <button class="ctrl-btn active" id="btn-ru" onclick="setLang('ru')"><svg class="flag-icon" viewBox="0 0 9 6"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039a6"/><rect y="4" width="9" height="2" fill="#d52b1e"/></svg> RU</button>
+                <button class="ctrl-btn" id="btn-en" onclick="setLang('en')"><svg class="flag-icon" viewBox="0 0 60 30"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg> EN</button>
+                <span style="color: var(--border);">|</span>
+                <button class="ctrl-btn" id="theme-btn" onclick="toggleTheme()">☀️</button>
             </div>
             <div class="logo-wrap">
                 <img src="logo.png" alt="TOTV" class="site-logo" onerror="this.style.display='none'">
@@ -117,111 +123,197 @@
         </div>
         <nav>
             <button class="btn-ui tab-btn active" data-t="navHome" onclick="openPage('home', this)">Главная</button>
-            <button class="btn-ui tab-btn" data-t="navRating" onclick="openPage('rating', this)">Рейтинг команд</button>
+            <button class="btn-ui tab-btn" data-t="navRating" onclick="openPage('rating', this)">Рейтинг</button>
+            <button class="btn-ui tab-btn" data-t="navBracket" onclick="openPage('bracket', this)">Сетка</button>
             <button class="btn-ui tab-btn" data-t="navHall" onclick="openPage('hall', this)">Зал славы</button>
-            <a href="discord.html" class="btn-ui ds-link" data-t="navDs">Турниры и Discord →</a>
+            <a href="discord.html" class="btn-ui ds-link" data-t="navDs">Регистрация & DS →</a>
         </nav>
     </header>
     <main>
         <section id="home" class="page active">
             <div class="hero">
                 <h1 data-t="heroTitle">Добро пожаловать на TOTV</h1>
-                <p data-t="heroDesc">Платформа новостей, статистики и рейтинга киберспортивных турниров серверов The Order & ИгРоМаНиЯ. Следите за обновлениями, участвуйте в соревнованиях и попадите в зал славы.</p>
+                <p data-t="heroDesc">Платформа новостей, статистики и рейтинга киберспортивных турниров серверов The Order & ИгРоМаНиЯ.</p>
             </div>
-            <div class="section-title" data-t="topTitle">Топ 3 Месяца</div>
-            <div class="top3-grid">
-                <div class="card">
-                    <div class="rank-badge"><span data-t="rank1">#1 Место</span><span class="points-pill">655 PTS</span></div>
-                    <div class="team-name">Somali Pirates</div>
-                    <div class="roster"><span class="player-tag">Airship</span><span class="player-tag">Kapibarbl4</span><span class="player-tag">salxart</span><span class="player-tag">Drusya</span><span class="player-tag">He</span></div>
+            <div class="section-head">
+                <div class="section-title" data-t="topTitle">Топ 3 Месяца</div>
+                <div class="game-tabs">
+                    <button class="game-tab active" onclick="switchGame('cs')">Counter-Strike</button>
+                    <button class="game-tab" onclick="switchGame('dota')">Dota 2</button>
                 </div>
-                <div class="card">
-                    <div class="rank-badge"><span data-t="rank2">#2 Место</span><span class="points-pill">596 PTS</span></div>
-                    <div class="team-name">Blue Squirrel</div>
-                    <div class="roster"><span class="player-tag">SEVka</span><span class="player-tag">STEPASA</span><span class="player-tag">Agressor</span><span class="player-tag">bykotik</span><span class="player-tag">Five</span></div>
+            </div>
+            <div class="top3-grid" id="top3Container"></div>
+            <div class="section-head"><div class="section-title" data-t="matchesTitle">Ближайшие матчи</div></div>
+            <div class="matches-grid">
+                <div class="match-card">
+                    <div><div class="live-badge">UPCOMING • BO3</div><div class="match-teams">Somali Pirates vs Blue Squirrel</div></div>
+                    <div class="match-meta"><strong>18:00 MSK</strong><br>The Limb 2 • 1/2 Final</div>
                 </div>
-                <div class="card">
-                    <div class="rank-badge"><span data-t="rank3">#3 Место</span><span class="points-pill">205 PTS</span></div>
-                    <div class="team-name">Crazy Bees</div>
-                    <div class="roster"><span class="player-tag">*p*4*e*l*k*a*</span><span class="player-tag">kill_airship</span><span class="player-tag">MaryKrouls</span><span class="player-tag">F**k you</span></div>
+                <div class="match-card">
+                    <div><div class="live-badge" style="color:var(--accent-bright); border-color:var(--border); background:var(--accent-soft);">BO1</div><div class="match-teams">Crazy Bees vs TBD</div></div>
+                    <div class="match-meta"><strong>20:30 MSK</strong><br>The Limb 2 • 1/2 Final</div>
                 </div>
             </div>
         </section>
-
         <section id="rating" class="page">
-            <div class="section-title">Counter-Strike Rating</div>
+            <div class="section-head">
+                <div class="section-title" id="ratingHeading">Counter-Strike Rating</div>
+                <div class="game-tabs">
+                    <button class="game-tab active" onclick="switchGame('cs')">Counter-Strike</button>
+                    <button class="game-tab" onclick="switchGame('dota')">Dota 2</button>
+                </div>
+            </div>
             <div class="table-wrapper">
                 <table>
-                    <thead><tr><th data-t="thPlace">Место</th><th data-t="thTeam">Команда</th><th data-t="thRoster">Состав</th><th data-t="thPts">Очки</th></tr></thead>
-                    <tbody>
-                        <tr><td><strong>#1</strong></td><td><strong>Somali Pirates</strong></td><td>Airship, Kapibarbl4, salxart, Drusya, He</td><td class="pts-cell">655</td></tr>
-                        <tr><td><strong>#2</strong></td><td><strong>Blue Squirrel</strong></td><td>SEVka, STEPASA, Agressor, bykotik, Five</td><td class="pts-cell">596</td></tr>
-                        <tr><td><strong>#3</strong></td><td><strong>Crazy Bees</strong></td><td>*p*4*e*l*k*a*, kill_airship, MaryKrouls, F**k you</td><td class="pts-cell">205</td></tr>
-                    </tbody>
+                    <thead><tr><th>#</th><th data-t="thTeam">Команда</th><th data-t="thRoster">Состав</th><th data-t="thPts">Очки</th></tr></thead>
+                    <tbody id="ratingTableBody"></tbody>
                 </table>
             </div>
         </section>
-
+        <section id="bracket" class="page">
+            <div class="section-head"><div class="section-title">The Limb 2 — Play-Off</div></div>
+            <div class="bracket">
+                <div class="round">
+                    <div class="round-title">Полуфиналы (BO3)</div>
+                    <div class="b-match"><div class="b-team win"><span>Somali Pirates</span><span>2</span></div><div class="b-team"><span>Crazy Bees</span><span>0</span></div></div>
+                    <div class="b-match"><div class="b-team win"><span>Blue Squirrel</span><span>2</span></div><div class="b-team"><span>Order Squad</span><span>1</span></div></div>
+                </div>
+                <div class="round">
+                    <div class="round-title">Гранд-Финал (BO3)</div>
+                    <div class="b-match"><div class="b-team"><span>Somali Pirates</span><span>-</span></div><div class="b-team"><span>Blue Squirrel</span><span>-</span></div></div>
+                </div>
+            </div>
+        </section>
         <section id="hall" class="page">
-            <div class="section-title" data-t="navHall">Зал славы</div>
+            <div class="section-head"><div class="section-title" data-t="navHall">Зал славы</div></div>
             <div class="card">
                 <div class="team-name" data-t="bsTitle">История Blue Squirrel</div>
-                <p style="color:var(--text-muted); font-size:14px;" data-t="bsDesc">Архив достижений и история легендарного состава.</p>
+                <p style="color:var(--text-muted); font-size:14px; margin-top:8px;" data-t="bsDesc">Архив достижений и история легендарного состава.</p>
             </div>
         </section>
     </main>
+    <div id="teamModal" class="modal-overlay" onclick="if(event.target === this) closeTeamModal()">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="team-logo-mini" id="mLogo" style="width:42px; height:42px; font-size:16px;"></div>
+                    <div><h3 id="mName" style="font-size:20px;"></h3><span id="mPts" style="font-size:12px; color:var(--accent-bright); font-weight:700;"></span></div>
+                </div>
+                <button class="close-modal" onclick="closeTeamModal()">&times;</button>
+            </div>
+            <div id="mPlayers"></div>
+        </div>
+    </div>
     <footer data-t="footerTxt">© 2026 TOTV. Все права защищены. | The Order & ИгРоМаНиЯ</footer>
     <script>
-        const canvas = document.getElementById("bg-canvas");
-        const ctx = canvas.getContext("2d");
+        const defaultTeams = {
+            cs: [
+                { id: "sp", name: "Somali Pirates", tag: "SP", pts: 655, players: [
+                    { nick: "Airship", role: "Captain", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
+                    { nick: "Kapibarbl4", role: "Rifler", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
+                    { nick: "salxart", role: "AWPer", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
+                    { nick: "Drusya", role: "Support", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
+                    { nick: "He", role: "Entry", steam: "https://steamcommunity.com", stat: "https://faceit.com" }
+                ]},
+                { id: "bs", name: "Blue Squirrel", tag: "BS", pts: 596, players: [
+                    { nick: "SEVka", role: "Captain", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
+                    { nick: "STEPASA", role: "Rifler", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
+                    { nick: "Agressor", role: "Entry", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
+                    { nick: "bykotik", role: "AWPer", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
+                    { nick: "Five", role: "Support", steam: "https://steamcommunity.com", stat: "https://faceit.com" }
+                ]},
+                { id: "cb", name: "Crazy Bees", tag: "CB", pts: 205, players: [
+                    { nick: "*p*4*e*l*k*a*", role: "Captain", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
+                    { nick: "kill_airship", role: "Rifler", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
+                    { nick: "MaryKrouls", role: "Support", steam: "https://steamcommunity.com", stat: "https://faceit.com" },
+                    { nick: "F**k you", role: "Entry", steam: "https://steamcommunity.com", stat: "https://faceit.com" }
+                ]}
+            ],
+            dota: [
+                { id: "d1", name: "Order Ancients", tag: "OA", pts: 420, players: [
+                    { nick: "Airship", role: "Carry", steam: "https://steamcommunity.com", stat: "https://dotabuff.com" },
+                    { nick: "SEVka", role: "Mid", steam: "https://steamcommunity.com", stat: "https://dotabuff.com" },
+                    { nick: "Drusya", role: "Offlane", steam: "https://steamcommunity.com", stat: "https://dotabuff.com" }
+                ]}
+            ]
+        };
+        let currentGame = "cs";
+        function renderAll() {
+            const list = [...defaultTeams[currentGame]].sort((a, b) => b.pts - a.pts);
+            const medals = ["🥇 #1", "🥈 #2", "🥉 #3"];
+            document.getElementById("top3Container").innerHTML = list.slice(0, 3).map((t, idx) => `
+                <div class="card clickable" onclick="openTeamModal('${currentGame}', '${t.id}')">
+                    <div class="rank-badge"><span>${medals[idx] || '#' + (idx + 1)}</span><span class="points-pill">${t.pts} PTS</span></div>
+                    <div class="team-header"><div class="team-logo-mini">${t.tag}</div><div class="team-name">${t.name}</div></div>
+                    <div class="roster">${t.players.map(p => `<span class="player-tag">${p.nick}</span>`).join("")}</div>
+                </div>
+            `).join("");
+            document.getElementById("ratingHeading").textContent = currentGame === "cs" ? "Counter-Strike Rating" : "Dota 2 Rating";
+            document.getElementById("ratingTableBody").innerHTML = list.map((t, idx) => `
+                <tr class="team-row" onclick="openTeamModal('${currentGame}', '${t.id}')">
+                    <td><strong>#${idx + 1}</strong></td>
+                    <td><div style="display:flex; align-items:center; gap:10px;"><div class="team-logo-mini">${t.tag}</div><strong>${t.name}</strong></div></td>
+                    <td>${t.players.map(p => p.nick).join(", ")}</td>
+                    <td class="pts-cell">${t.pts}</td>
+                </tr>
+            `).join("");
+        }
+        function switchGame(game) {
+            currentGame = game;
+            document.querySelectorAll(".game-tab").forEach(b => b.classList.toggle("active", b.textContent.toLowerCase().includes(game === "cs" ? "counter" : "dota")));
+            renderAll();
+        }
+        function openTeamModal(game, id) {
+            const team = defaultTeams[game].find(t => t.id === id);
+            if (!team) return;
+            const statLabel = game === "cs" ? "FACEIT" : "Dotabuff";
+            document.getElementById("mLogo").textContent = team.tag;
+            document.getElementById("mName").textContent = team.name;
+            document.getElementById("mPts").textContent = `${team.pts} TOTV Points`;
+            document.getElementById("mPlayers").innerHTML = team.players.map(p => `
+                <div class="p-list-item">
+                    <div><strong>${p.nick}</strong> <span style="color:var(--text-muted); font-size:12px;">(${p.role})</span></div>
+                    <div class="p-links"><a href="${p.steam}" target="_blank">Steam ↗</a><a href="${p.stat}" target="_blank">${statLabel} ↗</a></div>
+                </div>
+            `).join("");
+            document.getElementById("teamModal").classList.add("open");
+        }
+        function closeTeamModal() { document.getElementById("teamModal").classList.remove("open"); }
+        const canvas = document.getElementById("bg-canvas"), ctx = canvas.getContext("2d");
         let particles = [], mouse = { x: null, y: null };
         function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
         window.addEventListener("resize", resizeCanvas); resizeCanvas();
         window.addEventListener("mousemove", e => { mouse.x = e.x; mouse.y = e.y; });
         window.addEventListener("mouseout", () => { mouse.x = null; mouse.y = null; });
-        for (let i = 0; i < 45; i++) {
-            particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45, size: Math.random() * 1.8 + 0.8 });
-        }
+        for (let i = 0; i < 45; i++) particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45, size: Math.random() * 1.8 + 0.8 });
         function animateLines() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             const rgb = getComputedStyle(document.body).getPropertyValue("--line-rgb").trim();
             for (let i = 0; i < particles.length; i++) {
-                let p = particles[i];
-                let speed = Math.hypot(p.vx, p.vy);
+                let p = particles[i], speed = Math.hypot(p.vx, p.vy);
                 if (speed > 0.65) { p.vx *= 0.992; p.vy *= 0.992; }
                 if (mouse.x !== null) {
                     let dx = mouse.x - p.x, dy = mouse.y - p.y, mDist = Math.hypot(dx, dy);
-                    if (mDist < 160 && mDist > 5) {
-                        let pull = (1 - mDist / 160) * 0.035;
-                        p.vx += (dx / mDist) * pull; p.vy += (dy / mDist) * pull;
-                    }
+                    if (mDist < 160 && mDist > 5) { let pull = (1 - mDist / 160) * 0.035; p.vx += (dx / mDist) * pull; p.vy += (dy / mDist) * pull; }
                 }
-                let maxSpeed = 3.2, currentSpeed = Math.hypot(p.vx, p.vy);
-                if (currentSpeed > maxSpeed) { p.vx = (p.vx / currentSpeed) * maxSpeed; p.vy = (p.vy / currentSpeed) * maxSpeed; }
+                let maxSpeed = 3.2, cs = Math.hypot(p.vx, p.vy);
+                if (cs > maxSpeed) { p.vx = (p.vx / cs) * maxSpeed; p.vy = (p.vy / cs) * maxSpeed; }
                 p.x += p.vx; p.y += p.vy;
                 if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
                 if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${rgb}, 0.45)`; ctx.fill();
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fillStyle = `rgba(${rgb}, 0.45)`; ctx.fill();
                 for (let j = i + 1; j < particles.length; j++) {
                     let p2 = particles[j], dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-                    if (dist < 120) {
-                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = `rgba(${rgb}, ${0.15 * (1 - dist / 120)})`; ctx.lineWidth = 0.8; ctx.stroke();
-                    }
+                    if (dist < 120) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.strokeStyle = `rgba(${rgb}, ${0.15 * (1 - dist / 120)})`; ctx.lineWidth = 0.8; ctx.stroke(); }
                 }
                 if (mouse.x !== null) {
                     let mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-                    if (mDist < 160) {
-                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
-                        ctx.strokeStyle = `rgba(${rgb}, ${0.45 * (1 - mDist / 160)})`; ctx.lineWidth = 1.1; ctx.stroke();
-                    }
+                    if (mDist < 160) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.strokeStyle = `rgba(${rgb}, ${0.45 * (1 - mDist / 160)})`; ctx.lineWidth = 1.1; ctx.stroke(); }
                 }
             }
             requestAnimationFrame(animateLines);
         }
         animateLines();
-
         function applyTheme(theme) {
             const isLight = theme === "light";
             document.body.classList.toggle("light-theme", isLight);
@@ -230,45 +322,23 @@
         }
         function toggleTheme() { applyTheme(document.body.classList.contains("light-theme") ? "dark" : "light"); }
         applyTheme(localStorage.getItem("totv_theme") || "dark");
-
         const dict = {
-            ru: {
-                navHome: "Главная", navRating: "Рейтинг команд", navHall: "Зал славы", navDs: "Турниры и Discord →",
-                heroTitle: "Добро пожаловать на TOTV",
-                heroDesc: "Платформа новостей, статистики и рейтинга киберспортивных турниров серверов The Order & ИгРоМаНиЯ. Следите за обновлениями, участвуйте в соревнованиях и попадите в зал славы.",
-                topTitle: "Топ 3 Месяца", rank1: "#1 Место", rank2: "#2 Место", rank3: "#3 Место",
-                thPlace: "Место", thTeam: "Команда", thRoster: "Состав", thPts: "Очки",
-                bsTitle: "История Blue Squirrel", bsDesc: "Архив достижений и история легендарного состава.",
-                footerTxt: "© 2026 TOTV. Все права защищены. | The Order & ИгРоМаНиЯ"
-            },
-            en: {
-                navHome: "Home", navRating: "Team Rating", navHall: "Hall of Fame", navDs: "Tournaments & Discord →",
-                heroTitle: "Welcome to TOTV",
-                heroDesc: "The main hub for news, stats, and esports tournament rankings of The Order & IgRoMaNiYa servers. Follow updates, compete in tournaments, and enter the Hall of Fame.",
-                topTitle: "Top 3 of the Month", rank1: "#1 Place", rank2: "#2 Place", rank3: "#3 Place",
-                thPlace: "Rank", thTeam: "Team", thRoster: "Roster", thPts: "Points",
-                bsTitle: "History of Blue Squirrel", bsDesc: "Archive of achievements and history of the legendary roster.",
-                footerTxt: "© 2026 TOTV. All rights reserved. | The Order & IgRoМаНиЯ"
-            }
+            ru: { navHome: "Главная", navRating: "Рейтинг", navBracket: "Сетка", navHall: "Зал славы", navDs: "Регистрация & DS →", heroTitle: "Добро пожаловать на TOTV", heroDesc: "Платформа новостей, статистики и рейтинга киберспортивных турниров серверов The Order & ИгРоМаНиЯ.", topTitle: "Топ 3 Месяца", matchesTitle: "Ближайшие матчи", thTeam: "Команда", thRoster: "Состав", thPts: "Очки", bsTitle: "История Blue Squirrel", bsDesc: "Архив достижений и история легендарного состава.", footerTxt: "© 2026 TOTV. Все права защищены." },
+            en: { navHome: "Home", navRating: "Rating", navBracket: "Bracket", navHall: "Hall of Fame", navDs: "Register & DS →", heroTitle: "Welcome to TOTV", heroDesc: "Esports news, stats, and tournament rankings of The Order & IgRoMaNiYa servers.", topTitle: "Top 3 of the Month", matchesTitle: "Upcoming Matches", thTeam: "Team", thRoster: "Roster", thPts: "Points", bsTitle: "History of Blue Squirrel", bsDesc: "Archive of achievements and history of the legendary roster.", footerTxt: "© 2026 TOTV. All rights reserved." }
         };
-
         function setLang(lang) {
             localStorage.setItem("totv_lang", lang);
             document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
             document.getElementById("btn-en").classList.toggle("active", lang === "en");
-            document.querySelectorAll("[data-t]").forEach(el => {
-                const key = el.getAttribute("data-t");
-                if (dict[lang][key]) el.textContent = dict[lang][key];
-            });
+            document.querySelectorAll("[data-t]").forEach(el => { const k = el.getAttribute("data-t"); if (dict[lang][k]) el.textContent = dict[lang][k]; });
         }
-
         function openPage(pageId, btn) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
             btn.classList.add('active');
         }
-
+        renderAll();
         setLang(localStorage.getItem("totv_lang") || "ru");
     </script>
 </body>
