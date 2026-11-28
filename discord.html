@@ -10,7 +10,7 @@
             --bg-main: #09080f;
             --bg-surface: rgba(19, 17, 29, 0.85);
             --bg-elevated: rgba(30, 26, 48, 0.9);
-            --header-bg: rgba(9, 8, 15, 0.85);
+            --header-bg: rgba(9, 8, 15, 0.88);
             --accent: #9333ea;
             --accent-bright: #c084fc;
             --accent-soft: rgba(147, 51, 234, 0.16);
@@ -34,33 +34,23 @@
             --border-hover: rgba(91, 33, 182, 0.6);
             --line-rgb: 91, 33, 182;
         }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                        border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                        color 0.35s ease,
-                        box-shadow 0.45s ease;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, color 0.35s ease; }
         body { font-family: 'Inter', sans-serif; background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
         #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-        header { background: var(--header-bg); backdrop-filter: blur(14px); padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 12px; }
-        .left-head { display: flex; align-items: center; gap: 16px; }
+        header { background: var(--header-bg); backdrop-filter: blur(14px); padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 10px; }
+        .left-head { display: flex; align-items: center; gap: 14px; }
         .controls-group { display: flex; align-items: center; gap: 4px; background: var(--bg-surface); padding: 4px; border-radius: 8px; border: 1px solid var(--border); }
-        .ctrl-btn { display: flex; align-items: center; gap: 6px; background: transparent; border: none; color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 6px; cursor: pointer; }
+        .ctrl-btn { display: flex; align-items: center; gap: 5px; background: transparent; border: none; color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 600; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
         .ctrl-btn:hover { color: var(--text-main); background: var(--bg-elevated); }
         .ctrl-btn.active { background: var(--accent-soft); color: var(--accent-bright); }
-        .ctrl-btn:active { transform: scale(0.93); }
-        .flag-icon { width: 16px; height: 12px; border-radius: 2px; flex-shrink: 0; }
+        .flag-icon { width: 16px; height: 12px; border-radius: 2px; }
         .logo-wrap { display: flex; align-items: center; gap: 10px; }
         .site-logo { width: 34px; height: 34px; border-radius: 7px; object-fit: cover; border: 1px solid var(--border); }
-        .logo-text { font-family: 'Rajdhani', sans-serif; font-size: 25px; font-weight: 700; letter-spacing: 2px; color: var(--text-main); }
+        .logo-text { font-family: 'Rajdhani', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 2px; }
         .logo-text span { color: var(--accent-bright); }
         .header-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-        .btn-ui { position: relative; overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-main); font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer; text-decoration: none; user-select: none; }
+        .btn-ui { background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-main); font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer; text-decoration: none; }
         .btn-ui:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
-        .btn-ui:active { transform: scale(0.95); }
         main { max-width: 1120px; margin: 35px auto; padding: 0 20px; position: relative; z-index: 1; }
         .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: start; }
         @media (max-width: 850px) { .layout { grid-template-columns: 1fr; } }
@@ -82,7 +72,6 @@
         .rules-link { color: var(--accent-bright); text-decoration: underline; cursor: pointer; font-weight: 600; }
         .btn-submit { width: 100%; background: var(--accent); color: #fff; border: none; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
         .btn-submit:hover { background: var(--accent-bright); }
-        .btn-submit:active { transform: scale(0.98); }
         #status { margin-top: 14px; font-weight: 600; font-size: 13px; text-align: center; }
         .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(5, 3, 10, 0.8); backdrop-filter: blur(8px); z-index: 200; justify-content: center; align-items: center; padding: 20px; }
         .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
@@ -99,16 +88,10 @@
     <header>
         <div class="left-head">
             <div class="controls-group">
-                <button class="ctrl-btn active" id="btn-ru" onclick="setLang('ru')">
-                    <svg class="flag-icon" viewBox="0 0 9 6"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039a6"/><rect y="4" width="9" height="2" fill="#d52b1e"/></svg>
-                    RU
-                </button>
-                <button class="ctrl-btn" id="btn-en" onclick="setLang('en')">
-                    <svg class="flag-icon" viewBox="0 0 60 30"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
-                    EN
-                </button>
-                <span style="color: var(--border); margin: 0 2px;">|</span>
-                <button class="ctrl-btn" id="theme-btn" onclick="toggleTheme()" title="Сменить тему">☀️</button>
+                <button class="ctrl-btn active" id="btn-ru" onclick="setLang('ru')"><svg class="flag-icon" viewBox="0 0 9 6"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039a6"/><rect y="4" width="9" height="2" fill="#d52b1e"/></svg> RU</button>
+                <button class="ctrl-btn" id="btn-en" onclick="setLang('en')"><svg class="flag-icon" viewBox="0 0 60 30"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg> EN</button>
+                <span style="color: var(--border);">|</span>
+                <button class="ctrl-btn" id="theme-btn" onclick="toggleTheme()">☀️</button>
             </div>
             <div class="logo-wrap">
                 <img src="logo.png" alt="TOTV" class="site-logo" onerror="this.style.display='none'">
@@ -185,63 +168,48 @@
         </div>
     </div>
     <script>
-        // === НАСТРОЙКИ DISCORD (ВПИШИ СВОЙ НОВЫЙ ВЕБХУК СЮДА) ===
+        // === НАСТРОЙКИ DISCORD ===
         const WEBHOOK_URL = "ТВОЯ_ССЫЛКА_ВЕБХУКА";
         const SERVER_ID = "1092877622318477384";
-        // ========================================================
+        // =========================
 
         document.getElementById("discordWidget").src = "https://discord.com" + SERVER_ID + "&theme=dark";
 
-        const canvas = document.getElementById("bg-canvas");
-        const ctx = canvas.getContext("2d");
+        const canvas = document.getElementById("bg-canvas"), ctx = canvas.getContext("2d");
         let particles = [], mouse = { x: null, y: null };
         function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
         window.addEventListener("resize", resizeCanvas); resizeCanvas();
         window.addEventListener("mousemove", e => { mouse.x = e.x; mouse.y = e.y; });
         window.addEventListener("mouseout", () => { mouse.x = null; mouse.y = null; });
-        for (let i = 0; i < 45; i++) {
-            particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45, size: Math.random() * 1.8 + 0.8 });
-        }
+        for (let i = 0; i < 45; i++) particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45, size: Math.random() * 1.8 + 0.8 });
         function animateLines() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             const rgb = getComputedStyle(document.body).getPropertyValue("--line-rgb").trim();
             for (let i = 0; i < particles.length; i++) {
-                let p = particles[i];
-                let speed = Math.hypot(p.vx, p.vy);
+                let p = particles[i], speed = Math.hypot(p.vx, p.vy);
                 if (speed > 0.65) { p.vx *= 0.992; p.vy *= 0.992; }
                 if (mouse.x !== null) {
                     let dx = mouse.x - p.x, dy = mouse.y - p.y, mDist = Math.hypot(dx, dy);
-                    if (mDist < 160 && mDist > 5) {
-                        let pull = (1 - mDist / 160) * 0.035;
-                        p.vx += (dx / mDist) * pull; p.vy += (dy / mDist) * pull;
-                    }
+                    if (mDist < 160 && mDist > 5) { let pull = (1 - mDist / 160) * 0.035; p.vx += (dx / mDist) * pull; p.vy += (dy / mDist) * pull; }
                 }
-                let maxSpeed = 3.2, currentSpeed = Math.hypot(p.vx, p.vy);
-                if (currentSpeed > maxSpeed) { p.vx = (p.vx / currentSpeed) * maxSpeed; p.vy = (p.vy / currentSpeed) * maxSpeed; }
+                let maxSpeed = 3.2, cs = Math.hypot(p.vx, p.vy);
+                if (cs > maxSpeed) { p.vx = (p.vx / cs) * maxSpeed; p.vy = (p.vy / cs) * maxSpeed; }
                 p.x += p.vx; p.y += p.vy;
                 if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
                 if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${rgb}, 0.45)`; ctx.fill();
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fillStyle = `rgba(${rgb}, 0.45)`; ctx.fill();
                 for (let j = i + 1; j < particles.length; j++) {
                     let p2 = particles[j], dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-                    if (dist < 120) {
-                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = `rgba(${rgb}, ${0.15 * (1 - dist / 120)})`; ctx.lineWidth = 0.8; ctx.stroke();
-                    }
+                    if (dist < 120) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.strokeStyle = `rgba(${rgb}, ${0.15 * (1 - dist / 120)})`; ctx.lineWidth = 0.8; ctx.stroke(); }
                 }
                 if (mouse.x !== null) {
                     let mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-                    if (mDist < 160) {
-                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
-                        ctx.strokeStyle = `rgba(${rgb}, ${0.45 * (1 - mDist / 160)})`; ctx.lineWidth = 1.1; ctx.stroke();
-                    }
+                    if (mDist < 160) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.strokeStyle = `rgba(${rgb}, ${0.45 * (1 - mDist / 160)})`; ctx.lineWidth = 1.1; ctx.stroke(); }
                 }
             }
             requestAnimationFrame(animateLines);
         }
         animateLines();
-
         function applyTheme(theme) {
             const isLight = theme === "light";
             document.body.classList.toggle("light-theme", isLight);
@@ -252,40 +220,19 @@
         applyTheme(localStorage.getItem("totv_theme") || "dark");
 
         const dict = {
-            ru: {
-                rulesBtn: "📜 Правила турнира", backBtn: "← На главную", regTitle: "Регистрация на турнир",
-                regSub: "Выберите дисциплину — поля автоматически подстроятся под нужные ссылки (FACEIT для CS или Dotabuff для Dota 2).",
-                lblGame: "Дисциплина турнира", lblTeam: "Название команды", lblTag: "Тег (2–5 букв)",
-                lblCap: "Discord капитана", lblSub: "Запасной игрок (необязательно)", lblRoster: "Основной состав (5 игроков)",
-                agree1: "Я согласен с", agreeLink: "правилами турнира TOTV", agree2: ", включая случайное распределение матчей по времени в течение дня.",
-                btnSend: "Отправить заявку в Discord", dsSub: "Заходи в Discord, чтобы следить за турнирной сеткой, расписанием матчей и общаться с участниками.",
-                modalTitle: "📜 Правила турнира TOTV", modalClose: "Понятно, закрыть"
-            },
-            en: {
-                rulesBtn: "📜 Tournament Rules", backBtn: "← Back to Home", regTitle: "Tournament Registration",
-                regSub: "Select a game — fields will automatically adapt to required links (FACEIT for CS or Dotabuff for Dota 2).",
-                lblGame: "Game Discipline", lblTeam: "Team Name", lblTag: "Tag (2–5 chars)",
-                lblCap: "Captain Discord", lblSub: "Substitute (optional)", lblRoster: "Main Roster (5 players)",
-                agree1: "I agree with the", agreeLink: "TOTV tournament rules", agree2: ", including random match scheduling throughout the day.",
-                btnSend: "Send Application to Discord", dsSub: "Join our Discord to follow the tournament bracket, match schedule, and chat with players.",
-                modalTitle: "📜 TOTV Tournament Rules", modalClose: "Got it, close"
-            }
+            ru: { rulesBtn: "📜 Правила турнира", backBtn: "← На главную", regTitle: "Регистрация на турнир", regSub: "Выберите дисциплину — поля автоматически подстроятся под нужные ссылки (FACEIT для CS или Dotabuff для Dota 2).", lblGame: "Дисциплина турнира", lblTeam: "Название команды", lblTag: "Тег (2–5 букв)", lblCap: "Discord капитана", lblSub: "Запасной игрок (необязательно)", lblRoster: "Основной состав (5 игроков)", agree1: "Я согласен с", agreeLink: "правилами турнира TOTV", agree2: ", включая случайное распределение матчей по времени в течение дня.", btnSend: "Отправить заявку в Discord", dsSub: "Заходи в Discord, чтобы следить за турнирной сеткой, расписанием матчей и общаться с участниками.", modalTitle: "📜 Правила турнира TOTV", modalClose: "Понятно, закрыть" },
+            en: { rulesBtn: "📜 Tournament Rules", backBtn: "← Back to Home", regTitle: "Tournament Registration", regSub: "Select a game — fields will automatically adapt to required links (FACEIT for CS or Dotabuff for Dota 2).", lblGame: "Game Discipline", lblTeam: "Team Name", lblTag: "Tag (2–5 chars)", lblCap: "Captain Discord", lblSub: "Substitute (optional)", lblRoster: "Main Roster (5 players)", agree1: "I agree with the", agreeLink: "TOTV tournament rules", agree2: ", including random match scheduling throughout the day.", btnSend: "Send Application to Discord", dsSub: "Join our Discord to follow the tournament bracket, match schedule, and chat with players.", modalTitle: "📜 TOTV Tournament Rules", modalClose: "Got it, close" }
         };
 
         function setLang(lang) {
             localStorage.setItem("totv_lang", lang);
             document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
             document.getElementById("btn-en").classList.toggle("active", lang === "en");
-            document.querySelectorAll("[data-t]").forEach(el => {
-                const key = el.getAttribute("data-t");
-                if (dict[lang][key]) el.textContent = dict[lang][key];
-            });
+            document.querySelectorAll("[data-t]").forEach(el => { const k = el.getAttribute("data-t"); if (dict[lang][k]) el.textContent = dict[lang][k]; });
             renderPlayers(lang);
             updateFormFields();
         }
-
         function toggleRules(show) { document.getElementById("rulesModal").classList.toggle("open", show); }
-
         function renderPlayers(lang = "ru") {
             const container = document.getElementById("playersContainer");
             let html = "";
@@ -297,14 +244,12 @@
             }
             container.innerHTML = html;
         }
-
         function updateFormFields() {
             const game = document.getElementById("game").value;
             const lang = localStorage.getItem("totv_lang") || "ru";
             const ph = game === "Counter-Strike" ? (lang === "ru" ? "Ссылка на FACEIT" : "FACEIT Profile URL") : (lang === "ru" ? "Ссылка на Dotabuff" : "Dotabuff Profile URL");
             document.querySelectorAll(".stat-input").forEach(input => input.placeholder = ph);
         }
-
         setLang(localStorage.getItem("totv_lang") || "ru");
 
         document.getElementById("dsForm").addEventListener("submit", async function(e) {
@@ -337,7 +282,6 @@
             try {
                 const res = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
                 if (res.ok) { status.style.color = "#4ade80"; status.textContent = "✅ Отправлено в Discord!"; e.target.reset(); updateFormFields(); }
-   if (res.ok) { status.style.color = "#4ade80"; status.textContent = "✅ Отправлено в Discord!"; e.target.reset(); updateFormFields(); }
                 else throw new Error();
             } catch { status.style.color = "#f87171"; status.textContent = "❌ Ошибка! Проверь WEBHOOK_URL."; }
             btn.disabled = false; setLang(localStorage.getItem("totv_lang") || "ru");
